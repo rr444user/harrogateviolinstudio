@@ -270,17 +270,17 @@ export const HomeView: React.FC<HomeViewProps> = ({ setCurrentPage }) => {
     );
   };
 
-  const handleContactClick = () => {
-    setCurrentPage("contact");
-    window.history.pushState({}, "", "/contact/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const navClickHandler = (target: "contact" | "teaching") =>
+    (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      setCurrentPage(target);
+      window.history.pushState({}, "", `/${target}/`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-  const handleTeachingClick = () => {
-    setCurrentPage("teaching");
-    window.history.pushState({}, "", "/teaching/");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const handleContactClick = navClickHandler("contact");
+  const handleTeachingClick = navClickHandler("teaching");
 
   return (
     <div className="animate-fadeIn relative">
@@ -370,20 +370,22 @@ export const HomeView: React.FC<HomeViewProps> = ({ setCurrentPage }) => {
                 all ages and abilities.
               </h1>
               <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
-                <button
+                <a
+                  href="/contact/"
                   onClick={handleContactClick}
                   className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-wood-sand hover:bg-wood-brown text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest shadow-lg shadow-wood-sand/20 transform active:scale-95 transition-all text-center z-20 relative"
                   id="hero-contact-btn"
                 >
                   Book Trial Lesson
-                </button>
-                <button
+                </a>
+                <a
+                  href="/teaching/"
                   onClick={handleTeachingClick}
                   className="w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 border border-white/40 hover:border-white text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest hover:bg-white/10 transition-all text-center z-20 relative"
                   id="hero-teaching-btn"
                 >
                   My Teaching
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -595,21 +597,23 @@ export const HomeView: React.FC<HomeViewProps> = ({ setCurrentPage }) => {
               </div>
 
               <div className="pt-4 flex flex-wrap gap-4">
-                <button
+                <a
+                  href="/teaching/"
                   onClick={handleTeachingClick}
                   className="px-6 py-3 bg-wood-dark hover:bg-wood-sand text-white hover:text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest flex items-center space-x-2"
                   id="biography-teaching-philosophy-btn"
                 >
                   <span>My Teaching</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
+                </a>
+                <a
+                  href="/contact/"
                   onClick={handleContactClick}
                   className="px-6 py-3 border border-wood-border hover:border-wood-sand text-wood-muted hover:text-wood-sand rounded-sm font-mono text-xs font-bold uppercase tracking-widest"
                   id="biography-contact-btn"
                 >
                   Contact Me
-                </button>
+                </a>
               </div>
             </div>
           </div>

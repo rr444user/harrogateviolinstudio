@@ -8,10 +8,13 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
-  const handleNavClick = (page: Page) => {
+  const navHref = (page: Page) => (page === 'home' ? '/' : `/${page}/`);
+
+  const handleNavClick = (page: Page) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentPage(page);
-    const route = page === 'home' ? '/' : `/${page}/`;
-    window.history.pushState({}, '', route);
+    window.history.pushState({}, '', navHref(page));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -75,14 +78,15 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentPage }) => {
             </h3>
             <div className="flex flex-wrap md:flex-col gap-3 md:gap-2.5 md:items-end justify-start">
               {(['home', 'teaching', 'gallery', 'contact', 'faq'] as Page[]).map((page) => (
-                <button
+                <a
                   key={page}
                   id={`footer-nav-${page}`}
-                  onClick={() => handleNavClick(page)}
+                  href={navHref(page)}
+                  onClick={handleNavClick(page)}
                   className="font-mono text-xs capitalize text-wood-beige/80 hover:text-wood-sand hover:underline focus:outline-none"
                 >
                   {page}
-                </button>
+                </a>
               ))}
             </div>
           </div>

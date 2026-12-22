@@ -12,7 +12,9 @@ interface FAQViewProps {
 export const FAQView: React.FC<FAQViewProps> = ({ setCurrentPage }) => {
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const handleContactClick = () => {
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentPage('contact');
     window.history.pushState({}, '', '/contact/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -95,12 +97,13 @@ export const FAQView: React.FC<FAQViewProps> = ({ setCurrentPage }) => {
             <p className="font-sans text-xs text-wood-muted leading-relaxed">
               I am always happy to discuss specific scheduling arrangements, special needs learning, or custom study pathways.
             </p>
-            <button
+            <a
+              href="/contact/"
               onClick={handleContactClick}
-              className="px-6 py-2.5 bg-wood-dark text-white hover:bg-wood-sand font-mono text-xs font-bold uppercase tracking-widest rounded-sm transition-all"
+              className="inline-block px-6 py-2.5 bg-wood-dark text-white hover:bg-wood-sand font-mono text-xs font-bold uppercase tracking-widest rounded-sm transition-all"
             >
               Ask Katherine Directly
-            </button>
+            </a>
           </div>
 
         </div>

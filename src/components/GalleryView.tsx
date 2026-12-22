@@ -50,7 +50,9 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ setCurrentPage }) => {
   const [activeTab, setActiveTab] = useState<'instagram' | 'achievements'>('instagram');
   const [selectedItem, setSelectedItem] = useState<RealCertItem | null>(null);
 
-  const handleContactClick = () => {
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentPage('contact');
     window.history.pushState({}, '', '/contact/');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -184,12 +186,13 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ setCurrentPage }) => {
             <p className="font-sans text-xs sm:text-sm text-wood-muted max-w-xl mx-auto">
               Every lesson is structured to move students forward with high accountability and deep musical exploration.
             </p>
-            <button
+            <a
+              href="/contact/"
               onClick={handleContactClick}
               className="px-6 py-3 bg-wood-sand hover:bg-wood-brown text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest transition-all inline-block shadow-md shadow-wood-sand/10"
             >
               Contact Me to Schedule a Trial
-            </button>
+            </a>
           </div>
 
         </div>

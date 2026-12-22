@@ -3,7 +3,7 @@ import { Page } from "../types";
 import { STUDIO_INFO } from "../data";
 import { Calendar, MapPin, Clock } from "lucide-react";
 import { BannerHeader } from "./BannerHeader";
-import { bannerImage, getBackgroundImageSet } from "../assets/media";
+import { bannerImage, getBackgroundImageSet, violinLessonImage } from "../assets/media";
 
 interface TeachingViewProps {
   setCurrentPage: (page: Page) => void;
@@ -12,7 +12,9 @@ interface TeachingViewProps {
 export const TeachingView: React.FC<TeachingViewProps> = ({
   setCurrentPage,
 }) => {
-  const handleContactClick = () => {
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentPage("contact");
     window.history.pushState({}, "", "/contact/");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -218,14 +220,34 @@ export const TeachingView: React.FC<TeachingViewProps> = ({
               <ul className="text-xs text-wood-muted space-y-1.5 list-disc list-inside"></ul>
             </div>
 
+            {/* Violin Image */}
+            <div className="relative lg:flex-1 min-h-0 overflow-hidden rounded-sm border border-wood-border shadow-xs bg-white p-2">
+              <picture className="block w-full h-full">
+                <source
+                  type="image/webp"
+                  srcSet={`${violinLessonImage.webp1x} 1x, ${violinLessonImage.webp2x} 2x`}
+                />
+                <img
+                  src={violinLessonImage.fallback}
+                  alt="A violin and bow resting on a chair beside sheet music"
+                  className="w-full h-auto object-contain rounded-xs lg:absolute lg:inset-0 lg:w-full lg:h-full"
+                  width="800"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+
             {/* CTA Section */}
             <div className="text-center">
-              <button
+              <a
+                href="/contact/"
                 onClick={handleContactClick}
-                className="w-full py-4 bg-wood-sand hover:bg-wood-brown text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest transition-all shadow-md shadow-wood-sand/10"
+                className="block w-full py-4 bg-wood-sand hover:bg-wood-brown text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest transition-all shadow-md shadow-wood-sand/10"
               >
                 Schedule a Trial Lesson
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -317,12 +339,13 @@ export const TeachingView: React.FC<TeachingViewProps> = ({
               </div>
 
               <div className="pt-2">
-                <button
+                <a
+                  href="/contact/"
                   onClick={handleContactClick}
-                  className="px-6 py-3 bg-wood-dark hover:bg-wood-sand text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest flex items-center space-x-2"
+                  className="px-6 py-3 bg-wood-dark hover:bg-wood-sand text-white rounded-sm font-mono text-xs font-bold uppercase tracking-widest flex items-center space-x-2 w-fit"
                 >
                   <span>Schedule a Trial Lesson</span>
-                </button>
+                </a>
               </div>
             </div>
 

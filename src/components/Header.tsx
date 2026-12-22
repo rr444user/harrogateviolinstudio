@@ -51,10 +51,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
     { label: 'FAQ', page: 'faq' },
   ];
 
-  const handleNavClick = (page: Page) => {
+  const navHref = (page: Page) => (page === 'home' ? '/' : `/${page}/`);
+
+  const handleNavClick = (page: Page) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Let the browser open links normally (new tab, copy link), but keep SPA navigation for plain clicks
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     setCurrentPage(page);
-    const route = page === 'home' ? '/' : `/${page}/`;
-    window.history.pushState({}, '', route);
+    window.history.pushState({}, '', navHref(page));
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -70,8 +74,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
           <div className="flex items-center justify-between h-20">
             {/* Logo / Brand */}
             <div className="flex items-center">
-              <button
-                onClick={() => handleNavClick('home')}
+              <a
+                href={navHref('home')}
+                onClick={handleNavClick('home')}
                 className={`flex items-center space-x-3 group text-left focus:outline-none`}
                 id="header-logo-btn"
               >
@@ -92,7 +97,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
                     Katherine Rosin
                   </span>
                 </div>
-              </button>
+              </a>
             </div>
 
             {/* Desktop Navigation */}
@@ -100,10 +105,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
               {navItems.map((item) => {
                 const isActive = currentPage === item.page;
                 return (
-                  <button
+                  <a
                     key={item.page}
                     id={`nav-${item.page}-desktop`}
-                    onClick={() => handleNavClick(item.page)}
+                    href={navHref(item.page)}
+                    onClick={handleNavClick(item.page)}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`px-4 py-2 font-mono text-xs uppercase tracking-wider font-semibold transition-all ${
                       isTransparent
                         ? isActive
@@ -115,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </a>
                 );
               })}
               <a
@@ -182,10 +189,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
             <div className="mt-8 flex-1 h-0 overflow-y-auto px-4">
               <nav className="space-y-2">
                 {navItems.map((item) => (
-                  <button
+                  <a
                     key={item.page}
                     id={`nav-${item.page}-mobile`}
-                    onClick={() => handleNavClick(item.page)}
+                    href={navHref(item.page)}
+                    onClick={handleNavClick(item.page)}
+                    aria-current={currentPage === item.page ? 'page' : undefined}
                     className={`w-full text-left px-4 py-3 rounded-md font-mono text-xs uppercase tracking-wider font-semibold transition-all flex items-center justify-between ${
                       currentPage === item.page
                         ? 'bg-wood-sand text-white'
@@ -196,7 +205,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, setCurrentPage }) =
                     {currentPage === item.page && (
                       <span className="w-1.5 h-1.5 rounded-full bg-white" />
                     )}
-                  </button>
+                  </a>
                 ))}
               </nav>
 

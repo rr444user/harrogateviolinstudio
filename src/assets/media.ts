@@ -28,11 +28,9 @@ import galleryThumb2Avif548 from './optimized/gallery-2-548.avif';
 import galleryThumb2Webp274 from './optimized/gallery-2-274.webp';
 import galleryThumb2Webp548 from './optimized/gallery-2-548.webp';
 
-import verticalFallback from './images/verticalViolin.jpg';
-import verticalAvif400 from './optimized/vertical-400.avif';
-import verticalAvif800 from './optimized/vertical-800.avif';
-import verticalWebp400 from './optimized/vertical-400.webp';
-import verticalWebp800 from './optimized/vertical-800.webp';
+import violinLessonFallback from './images/violinLesson.jpg';
+import violinLessonJpg400 from './optimized/violin-lesson-400.webp';
+import violinLessonJpg800 from './optimized/violin-lesson-800.webp';
 
 export interface ResponsiveImageAsset {
   fallback: string;
@@ -82,13 +80,12 @@ export const galleryThumb2Image: ResponsiveImageAsset = {
   webp2x: galleryThumb2Webp548,
 };
 
-export const verticalViolinImage: ResponsiveImageAsset = {
-  fallback: verticalFallback,
-  avif1x: verticalAvif400,
-  avif2x: verticalAvif800,
-  webp1x: verticalWebp400,
-  webp2x: verticalWebp800,
+export const violinLessonImage: ResponsiveImageAsset = {
+  fallback: violinLessonFallback,
+  webp1x: violinLessonJpg400,
+  webp2x: violinLessonJpg800,
 };
+
 
 export const getResponsiveSrcSets = (asset: ResponsiveImageAsset) => ({
   avif: `${asset.avif1x} 1x, ${asset.avif2x} 2x`,

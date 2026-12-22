@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Harrogate Violin Studio</title>
+    <!-- GitHub Pages SPA fallback: rewrite the original path into the ?redirect= query param -->
+    <script>
+      (function () {
+        var l = window.location;
+        var path = l.pathname.replace(/\/+$/, '');
+        l.replace(l.protocol + '//' + l.host + '/?redirect=' + path + l.search + l.hash);
+      })();
+    </script>
   </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+  <body></body>
 </html>
